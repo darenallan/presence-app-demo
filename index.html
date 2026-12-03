@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presence App — démo</title>
+  <meta name="description" content="Démo de Presence App : pointage des employés par QR code et géolocalisation. Données fictives." />
+  <style>
+    :root { --ink: #111827; --muted: #4b5563; --line: #e5e7eb; --accent: #4f46e5; --bg: #f8fafc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: var(--bg); }
+    main { max-width: 960px; margin: 0 auto; padding: 48px 20px 80px; }
+    .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #eef2ff; color: #3730a3; font-size: 13px; font-weight: 600; }
+    h1 { font-size: clamp(28px, 5vw, 40px); margin: 14px 0 8px; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 62ch; margin: 0 0 32px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .card h2 { margin: 0; font-size: 19px; }
+    .card p { margin: 0; color: var(--muted); line-height: 1.5; font-size: 15px; }
+    .card code { font-size: 13px; background: #f3f4f6; padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+    .card a { margin-top: auto; align-self: flex-start; padding: 10px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+    .steps { margin: 40px 0 0; padding: 20px 22px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+    .steps h2 { margin: 0 0 10px; font-size: 17px; }
+    .steps ol { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.7; }
+    footer { margin-top: 32px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="tag">Démo — données fictives</span>
+    <h1>Presence App</h1>
+    <p class="lead">
+      Pointage des employés par badge QR code et par géolocalisation, avec un tableau de bord pour suivre
+      les présences, les retards et les demandes d'absence. L'entreprise, les collaborateurs et les pointages
+      de cette démo sont inventés ; tout fonctionne dans votre navigateur, rien n'est envoyé à un serveur.
+    </p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Borne de pointage</h2>
+        <p>La tablette à l'entrée : on scanne son badge QR. Sans caméra, le bouton « Simuler un pointage » fait le même travail.</p>
+        <a href="borne/">Ouvrir la borne</a>
+      </section>
+      <section class="card">
+        <h2>Tableau de bord</h2>
+        <p>Présences du jour, collaborateurs et badges, horaires, rapports, lieux GPS, validation des absences.</p>
+        <p>Compte : <code>admin@atelier-kanga.test</code> (déjà rempli)</p>
+        <a href="admin/">Ouvrir l'administration</a>
+      </section>
+      <section class="card">
+        <h2>Portail collaborateur</h2>
+        <p>Le collaborateur voit ses heures, pointe avec sa position et demande ses absences.</p>
+        <p>Compte : <code>aminata.kabore@atelier-kanga.test</code> (déjà rempli)</p>
+        <a href="portail/">Ouvrir le portail</a>
+      </section>
+    </div>
+
+    <section class="steps">
+      <h2>Un parcours en 2 minutes</h2>
+      <ol>
+        <li>Sur la borne, choisissez Mariam Compaoré et simulez son arrivée.</li>
+        <li>Dans l'administration, elle passe « Présente » dans « Aujourd'hui » ; validez sa demande de congé dans « Absences ».</li>
+        <li>Dans le portail d'Aminata Kaboré, pointez avec « Simuler un pointage (au siège) » puis ouvrez l'historique.</li>
+      </ol>
+    </section>
+
+    <footer>
+      Projet réalisé pendant un stage. Démo publique sans données réelles : le bouton « Réinitialiser » remet les données de départ.
+    </footer>
+  </main>
+</body>
+</html>

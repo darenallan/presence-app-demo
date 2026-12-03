@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Démo — Borne de pointage · Presence App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="kiosk-container">
+    <!-- Header -->
+    <header class="kiosk-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H2v7l6.29 6.29c.94.94 2.48.94 3.42 0l3.58-3.58c.94-.94.94-2.48 0-3.42L9 5Z" />
+            <path d="M6 9.01V9" />
+            <path d="m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19" />
+          </svg>
+        </div>
+        <h1>Pointage</h1>
+      </div>
+      <div class="clock" id="clock">--:--:--</div>
+    </header>
+
+    <!-- Main content -->
+    <main class="kiosk-main">
+      <!-- Scanner View (default) -->
+      <div id="scanner-view" class="view active">
+        <div class="scanner-wrapper">
+          <div class="scanner-frame">
+            <div id="qr-reader" class="qr-reader"></div>
+            <div class="scanner-corners">
+              <span class="corner tl"></span>
+              <span class="corner tr"></span>
+              <span class="corner bl"></span>
+              <span class="corner br"></span>
+            </div>
+          </div>
+          <p class="scanner-hint">Placez le QR code de votre badge devant la caméra</p>
+        </div>
+
+        <div class="divider">
+          <span>ou</span>
+        </div>
+
+        <form id="manual-form" class="manual-form">
+          <input
+            type="text"
+            id="manual-token"
+            placeholder="Saisir le code manuellement..."
+            autocomplete="off"
+          />
+          <button type="submit" id="manual-submit">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- Result View -->
+      <div id="result-view" class="view">
+        <div class="result-card" id="result-card">
+          <div class="result-icon" id="result-icon"></div>
+          <h2 class="result-name" id="result-name"></h2>
+          <p class="result-type" id="result-type"></p>
+          <p class="result-time" id="result-time"></p>
+        </div>
+        <p class="auto-reset">Retour automatique dans <span id="countdown">5</span>s</p>
+      </div>
+
+      <!-- Error View -->
+      <div id="error-view" class="view">
+        <div class="result-card error">
+          <div class="result-icon error-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m15 9-6 6M9 9l6 6" />
+            </svg>
+          </div>
+          <h2 class="result-name" id="error-message">Erreur</h2>
+          <p class="result-type" id="error-detail"></p>
+        </div>
+        <p class="auto-reset">Retour automatique dans <span id="error-countdown">5</span>s</p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="kiosk-footer">
+      <p>Système de Pointage v1.0</p>
+    </footer>
+  </div>
+
+  <!-- QR Scanner Library -->
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="../mock/data.js"></script>
+  <script src="../mock/api-mock.js"></script>
+  <script src="script.js"></script>
+  <script src="../mock/demo-ui.js"></script>
+</body>
+</html>

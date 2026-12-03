@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Démo — Administration · Presence App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="logo-icon-lg">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H2v7l6.29 6.29c.94.94 2.48.94 3.42 0l3.58-3.58c.94-.94.94-2.48 0-3.42L9 5Z" />
+            <path d="M6 9.01V9" />
+            <path d="m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19" />
+          </svg>
+        </div>
+        <h1>Présence Admin</h1>
+        <p>Connectez-vous pour accéder au tableau de bord</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="admin@entreprise.com" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Mot de passe</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" id="login-btn" class="btn btn-primary btn-full">
+          <span>Se connecter</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+        <p id="login-error" class="login-error" hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="dashboard" hidden>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-icon-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H2v7l6.29 6.29c.94.94 2.48.94 3.42 0l3.58-3.58c.94-.94.94-2.48 0-3.42L9 5Z" />
+            <path d="M6 9.01V9" />
+          </svg>
+        </div>
+        <span class="sidebar-title">Présence</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="today" id="nav-today">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Aujourd'hui</span>
+        </button>
+        <button class="nav-item" data-tab="employees" id="nav-employees">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>Collaborateurs</span>
+        </button>
+        <button class="nav-item" data-tab="report" id="nav-report">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span>Rapports</span>
+        </button>
+        <button class="nav-item" data-tab="schedule" id="nav-schedule">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span>Horaires</span>
+        </button>
+        <button class="nav-item" data-tab="absences" id="nav-absences">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span>Absences</span>
+        </button>
+        <button class="nav-item" data-tab="locations" id="nav-locations">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Lieux (GPS)</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logout-btn" class="nav-item logout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="content-header">
+        <div>
+          <h2 id="page-title">Aujourd'hui</h2>
+          <p class="page-subtitle" id="page-subtitle"></p>
+        </div>
+        <div class="header-actions" id="header-actions">
+          <button id="mobile-logout-btn" class="btn-icon mobile-only" title="Déconnexion">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        <!-- Today Tab -->
+        <section id="tab-today" class="tab-panel active">
+          <!-- Stats Cards -->
+          <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon present">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-present">-</span>
+                <span class="stat-label">Présents</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon absent">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" /><path d="m15 9-6 6M9 9l6 6" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-absent">-</span>
+                <span class="stat-label">Absents</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon departed">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-departed">-</span>
+                <span class="stat-label">Partis</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon total">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-total">-</span>
+                <span class="stat-label">Total employés</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attendance Table -->
+          <div class="table-card">
+            <div class="table-header">
+              <h3>Présence du jour</h3>
+              <button class="btn btn-sm" onclick="loadToday()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 4 23 10 17 10" />
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                </svg>
+                Actualiser
+              </button>
+            </div>
+            <div class="table-wrapper">
+              <table id="today-table">
+                <thead>
+                  <tr>
+                    <th>Employé</th>
+                    <th>Département</th>
+                    <th>Statut</th>
+                    <th>Arrivée</th>
+                    <th>Heures</th>
+                  </tr>
+                </thead>
+                <tbody id="today-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Employees Tab -->
+        <section id="tab-employees" class="tab-panel">
+          <div class="table-card">
+            <div class="table-header">
+              <h3>Collaborateurs</h3>
+              <button class="btn btn-primary btn-sm" id="add-employee-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Ajouter
+              </button>
+            </div>
+            <div class="table-wrapper">
+              <table id="employees-table">
+                <thead>
+                  <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Département</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="employees-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Report Tab -->
+        <section id="tab-report" class="tab-panel">
+          <div class="report-controls">
+            <div class="form-group">
+              <label for="report-from">Du</label>
+              <input type="date" id="report-from" />
+            </div>
+            <div class="form-group">
+              <label for="report-to">Au</label>
+              <input type="date" id="report-to" />
+            </div>
+            <button class="btn btn-primary" id="generate-report-btn">Générer</button>
+            <button class="btn btn-outline" id="export-xlsx-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Excel
+            </button>
+          </div>
+          <div class="table-card">
+            <div class="table-wrapper">
+              <table id="report-table">
+                <thead>
+                  <tr>
+                    <th>Employé</th>
+                    <th>Département</th>
+                    <th>Heures totales</th>
+                    <th>Jours présent</th>
+                    <th>Absences</th>
+                    <th>Retards</th>
+                  </tr>
+                </thead>
+                <tbody id="report-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Schedule Tab -->
+        <section id="tab-schedule" class="tab-panel">
+          <div class="table-card">
+            <div class="table-header">
+              <h3>Horaires de travail</h3>
+              <button class="btn btn-primary btn-sm" id="save-schedule-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                  <polyline points="17 21 17 13 7 13 7 21" /><polyline points="7 3 7 8 15 8" />
+                </svg>
+                Enregistrer
+              </button>
+            </div>
+            <div class="schedule-grid" id="schedule-grid"></div>
+          </div>
+        </section>
+
+        <!-- Absences Tab -->
+        <section id="tab-absences" class="tab-panel">
+          <div class="report-controls">
+            <div class="form-group">
+              <label for="filter-status">Statut</label>
+              <select id="filter-status">
+                <option value="">Tous</option>
+                <option value="PENDING">En attente</option>
+                <option value="APPROVED">Approuvé</option>
+                <option value="REJECTED">Refusé</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="loadAbsences()">Filtrer</button>
+          </div>
+          <div class="table-card">
+            <div class="table-wrapper">
+              <table id="admin-absences-table">
+                <thead>
+                  <tr>
+                    <th>Employé</th>
+                    <th>Type</th>
+                    <th>Période</th>
+                    <th>Demande le</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-absences-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Locations Tab -->
+        <section id="tab-locations" class="tab-panel">
+          <div class="table-card">
+            <div class="table-header">
+              <h3>Lieux de pointage géolocalisé</h3>
+              <button class="btn btn-primary btn-sm" id="add-location-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Ajouter
+              </button>
+            </div>
+            <p style="padding: 0 20px 16px; color: var(--text-muted); font-size: 0.88rem;">
+              Un collaborateur peut pointer via l'app uniquement lorsqu'il se trouve dans le rayon d'un de ces lieux.
+            </p>
+            <div class="table-wrapper">
+              <table id="locations-table">
+                <thead>
+                  <tr>
+                    <th>Nom</th>
+                    <th>Coordonnées</th>
+                    <th>Rayon</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="locations-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add/Edit Location Modal -->
+  <div id="location-modal" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="location-modal-title">Ajouter un lieu de pointage</h3>
+        <button class="modal-close" id="location-modal-close">&times;</button>
+      </div>
+      <form id="location-form">
+        <input type="hidden" id="loc-id" />
+        <div class="form-group">
+          <label for="loc-name">Nom du lieu</label>
+          <input type="text" id="loc-name" placeholder="Ex: Siège social" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="loc-latitude">Latitude</label>
+            <input type="number" id="loc-latitude" step="any" min="-90" max="90" required />
+          </div>
+          <div class="form-group">
+            <label for="loc-longitude">Longitude</label>
+            <input type="number" id="loc-longitude" step="any" min="-180" max="180" required />
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="use-current-position-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          Utiliser ma position actuelle
+        </button>
+        <div class="form-group">
+          <label for="loc-radius">Rayon autorisé (mètres)</label>
+          <input type="number" id="loc-radius" min="10" step="1" value="150" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="location-modal-cancel">Annuler</button>
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Employee Modal -->
+  <div id="add-employee-modal" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Ajouter un collaborateur</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <form id="add-employee-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="emp-firstName">Prénom</label>
+            <input type="text" id="emp-firstName" required />
+          </div>
+          <div class="form-group">
+            <label for="emp-lastName">Nom</label>
+            <input type="text" id="emp-lastName" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="emp-email">Email</label>
+          <input type="email" id="emp-email" required />
+        </div>
+        <div class="form-group">
+          <label for="emp-department">Département</label>
+          <input type="text" id="emp-department" />
+        </div>
+        <div class="form-group">
+          <label for="emp-eufyUsername">Profil Eufy (Optionnel)</label>
+          <input type="text" id="emp-eufyUsername" placeholder="Nom exact dans l'app Eufy" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="modal-cancel">Annuler</button>
+          <button type="submit" class="btn btn-primary">Créer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div id="qr-modal" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-content qr-modal-content">
+      <div class="modal-header">
+        <h3 id="qr-modal-title">Badge QR</h3>
+        <button class="modal-close" id="qr-modal-close">&times;</button>
+      </div>
+      <div class="qr-display">
+        <img id="qr-image" alt="QR Code Badge" />
+        <p id="qr-employee-name" class="qr-name"></p>
+        <a id="qr-download" class="btn btn-primary btn-sm" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Télécharger PNG
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="../mock/data.js"></script>
+  <script src="../mock/firebase-mock.js"></script>
+  <script src="../mock/api-mock.js"></script>
+  <script src="script.js?v=5"></script>
+  <script src="../mock/demo-ui.js"></script>
+</body>
+</html>

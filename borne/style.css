@@ -1,0 +1,370 @@
+/* ─── Kiosk — Presence App ─────────────────────────────── */
+
+:root {
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #12122a;
+  --bg-card: #1a1a3e;
+  --text-primary: #f0f0ff;
+  --text-secondary: #8888aa;
+  --accent: #6c63ff;
+  --accent-glow: rgba(108, 99, 255, 0.3);
+  --success: #22c55e;
+  --success-glow: rgba(34, 197, 94, 0.3);
+  --error: #ef4444;
+  --error-glow: rgba(239, 68, 68, 0.3);
+  --warning: #f59e0b;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── Layout ──────────────────────────────────────────── */
+
+.kiosk-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ─── Header ──────────────────────────────────────────── */
+
+.kiosk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(108, 99, 255, 0.15);
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.logo-area h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--text-primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.clock {
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+/* ─── Main ────────────────────────────────────────────── */
+
+.kiosk-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+/* ─── Views ───────────────────────────────────────────── */
+
+.view {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  animation: fadeIn 0.4s ease;
+}
+
+.view.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Scanner ─────────────────────────────────────────── */
+
+.scanner-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.scanner-frame {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.qr-reader {
+  width: 100%;
+  height: 100%;
+}
+
+.qr-reader video {
+  border-radius: var(--radius) !important;
+}
+
+/* Animated corner markers */
+.scanner-corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.corner.tl { top: 0; left: 0; border-width: 3px 0 0 3px; border-radius: 8px 0 0 0; }
+.corner.tr { top: 0; right: 0; border-width: 3px 3px 0 0; border-radius: 0 8px 0 0; }
+.corner.bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; border-radius: 0 0 0 8px; }
+.corner.br { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-radius: 0 0 8px 0; }
+
+@keyframes pulse-corners {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.scanner-corners {
+  animation: pulse-corners 2s ease-in-out infinite;
+}
+
+.scanner-hint {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ─── Divider ─────────────────────────────────────────── */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(108, 99, 255, 0.15);
+}
+
+/* ─── Manual Form ─────────────────────────────────────── */
+
+.manual-form {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.manual-form input {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid rgba(108, 99, 255, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: var(--transition);
+}
+
+.manual-form input::placeholder {
+  color: var(--text-secondary);
+}
+
+.manual-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.manual-form button {
+  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  color: white;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.manual-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px var(--accent-glow);
+}
+
+.manual-form button:active {
+  transform: scale(0.97);
+}
+
+/* ─── Result Card ─────────────────────────────────────── */
+
+.result-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: var(--radius);
+  padding: 48px 32px;
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+  animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 8px 40px var(--success-glow);
+}
+
+.result-card.checkout {
+  border-color: rgba(245, 158, 11, 0.2);
+  box-shadow: 0 8px 40px rgba(245, 158, 11, 0.15);
+}
+
+.result-card.error {
+  border-color: rgba(239, 68, 68, 0.2);
+  box-shadow: 0 8px 40px var(--error-glow);
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.result-icon {
+  margin-bottom: 16px;
+}
+
+.result-icon svg {
+  width: 64px;
+  height: 64px;
+}
+
+.result-icon.checkin-icon { color: var(--success); }
+.result-icon.checkout-icon { color: var(--warning); }
+.error-icon { color: var(--error); }
+
+.result-name {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.result-type {
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.result-type.checkin { color: var(--success); }
+.result-type.checkout { color: var(--warning); }
+
+.result-time {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.auto-reset {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.auto-reset span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ─── Footer ──────────────────────────────────────────── */
+
+.kiosk-footer {
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid rgba(108, 99, 255, 0.1);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+/* ─── Loading Spinner ─────────────────────────────────── */
+
+.loading {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Responsive ──────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .kiosk-container {
+    padding: 16px;
+  }
+
+  .scanner-frame {
+    width: 240px;
+    height: 240px;
+  }
+
+  .result-card {
+    padding: 36px 24px;
+  }
+
+  .result-name {
+    font-size: 1.3rem;
+  }
+}
